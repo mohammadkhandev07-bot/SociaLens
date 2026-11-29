@@ -14,7 +14,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 // Before running `npx cap sync android`, change `url` below to your
 // production domain if that ever changes from the current Vercel one.
 const config: CapacitorConfig = {
-  appId: 'com.socialens.app',
+  appId: 'socialens.official',
   appName: 'SociaLens',
   webDir: 'public', // unused in server.url mode, but Capacitor requires a value
   server: {
