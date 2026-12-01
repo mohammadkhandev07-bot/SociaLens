@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 const AD_SCRIPT_SRC = 'https://bicea.org/21/881f5b6409710d9bc02f368e7ca74528'
+
+// Safety mitigation: keep the potentially redirecting third-party native-ad script disabled.
+// Standard Adsterra display banners (/22/) and all non-ad app features remain enabled.
+const NATIVE_ADS_DISABLED = true
 const AD_CONTAINER_ID = 'container-881f5b6409710d9bc02f368e7ca74528'
 
 let activeNativeBanner: HTMLElement | null = null
@@ -20,7 +24,7 @@ interface NativeAdUnitProps {
 
 export function NativeAdUnit({ className, style, background = 'transparent', priority = false }: NativeAdUnitProps) {
   const mountRef = useRef<HTMLDivElement>(null)
-  const [scriptState, setScriptState] = useState<'loading' | 'loaded' | 'error' | 'duplicate'>('loading')
+  const [scriptState, setScriptState] = useState<'loading' | 'loaded' | 'error' | 'duplicate' | 'disabled'>('loading')
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
@@ -36,6 +40,10 @@ export function NativeAdUnit({ className, style, background = 'transparent', pri
   useEffect(() => {
     const mount = mountRef.current
     if (!mount) return
+    if (NATIVE_ADS_DISABLED) {
+      setScriptState('disabled')
+      return
+    }
     if (paused || (!priority && activeNativePriority)) return
 
     if (priority) {
