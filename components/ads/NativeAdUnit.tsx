@@ -3,6 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 
 const AD_SCRIPT_SRC = 'https://bicea.org/21/881f5b6409710d9bc02f368e7ca74528'
+
+// Temporary diagnostic isolation: disable only the third-party native-ad script
+// while checking whether it causes unexpected site-wide redirects. Display banners
+// (/22/), AdSense, and all non-ad app behavior remain untouched.
+const NATIVE_ADS_DIAGNOSTIC_DISABLED = true
 const AD_CONTAINER_ID = 'container-881f5b6409710d9bc02f368e7ca74528'
 
 let activeNativeBanner: HTMLElement | null = null
@@ -20,7 +25,7 @@ interface NativeAdUnitProps {
 
 export function NativeAdUnit({ className, style, background = 'transparent', priority = false }: NativeAdUnitProps) {
   const mountRef = useRef<HTMLDivElement>(null)
-  const [scriptState, setScriptState] = useState<'loading' | 'loaded' | 'error' | 'duplicate'>('loading')
+  const [scriptState, setScriptState] = useState<'loading' | 'loaded' | 'error' | 'duplicate' | 'disabled'>('loading')
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
@@ -36,6 +41,10 @@ export function NativeAdUnit({ className, style, background = 'transparent', pri
   useEffect(() => {
     const mount = mountRef.current
     if (!mount) return
+    if (NATIVE_ADS_DIAGNOSTIC_DISABLED) {
+      setScriptState('disabled')
+      return
+    }
     if (paused || (!priority && activeNativePriority)) return
 
     if (priority) {
