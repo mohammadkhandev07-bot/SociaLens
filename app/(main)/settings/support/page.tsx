@@ -1,11 +1,12 @@
 import Link from 'next/link'
-import { ChevronLeft, ChevronRight, Headset, FileText, ScrollText } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Headset, FileText, ScrollText, ShieldCheck } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 
 const SUPPORT_LINKS = [
   { href: '/settings/support/contact', icon: Headset, title: 'Contact Support', desc: "Report a problem or ask us something" },
   { href: '/privacy-policy', icon: FileText, title: 'Privacy Policy', desc: 'How we handle your information' },
   { href: '/terms', icon: ScrollText, title: 'Terms & Conditions', desc: 'The rules for using SociaLens' },
+  { href: '/safety-standards', icon: ShieldCheck, title: 'Child Safety Standards', desc: 'Our child protection and reporting policy' },
 ]
 
 export default function SupportPage() {
