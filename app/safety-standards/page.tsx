@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, ShieldCheck, Flag, EyeOff, Scale, Mail, ClipboardList, Users } from 'lucide-react'
+import { ArrowLeft, ShieldCheck, Mail } from 'lucide-react'
 
 const SECTIONS = [
   {
